@@ -1,29 +1,16 @@
 let prompt = document.querySelector("#prompt")
 let chatContainer = document.querySelector(".chat-container")
 
-function getAIResponse(input) {
-    input = input.toLowerCase();
-
-    if (input.includes("hello")) {
-        return "Heyy ! How Can I Help You?";
-    } else if (input.includes("name")) {
-        return "I am your AI Agent .";
-    } else if (input.includes("how are you")) {
-        return "I am doing great !";
-    } else {
-        return "Sorry , I don't understand";
-    }
-}
 
 function sendMessage() {
-    let input = document.getElementById("userInput").value;
+    let input = document.getElementById("input").value;
     let prompt = document.getElementById("prompt");
 
     if (input.trim() === "") return;
 
     prompt.innerHTML += `<p><b>AI:</b> $ {reply}</p>`;
 
-    document.getElementById("userInput").value = "";
+    document.getElementById("input").value = "";
 
     prompt.scrollTop = prompt.scrollHeight;
 }
@@ -57,17 +44,17 @@ function handlechatResponse(message) {
     setTimeout(() => {
 
         let html = `<img src="ai.png" alt="" id="aiImage" 
-         width="70">
-             <div class="ai-chat-area">
-        Hello ! How Can I Help You Today.
+             width="70">
+                 <div class="ai-chat-area">
+            Hello ! How Can I Help You Today.
 
-             <img src="loading.webp" alt="" class="load" width="50px">
-                 </div>`
+                 <img src="loading.webp" alt="" class="load" width="50px">
+                     </div>`
         let aiChatBox = createChatBox(html, "ai-chat-box")
         chatContainer.appendChild(aiChatBox)
 
 
-    }, 200)
+    }, 100)
 }
 
 
